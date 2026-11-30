@@ -36,7 +36,6 @@ val viewModelModule = module {
             context = get(),
             settingsStore = get(),
             chatService = get(),
-            analytics = get(),
             filesManager = get(),
             favoriteRepository = get(),
             backgroundShellManager = get(),
