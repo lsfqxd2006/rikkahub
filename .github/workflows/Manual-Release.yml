@@ -3,10 +3,6 @@ name: Manual Release
 on:
   workflow_dispatch:
     inputs:
-      ref:
-        description: '要构建的分支或 ref（留空则使用触发时的 ref）'
-        required: false
-        default: ''
       tag:
         description: '要发布的 tag（留空则使用最新 tag）'
         required: false
@@ -21,7 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.ref || github.ref }}
           fetch-depth: 0   # 需要完整历史才能可靠地取最新 tag
 
       - name: Resolve tag
